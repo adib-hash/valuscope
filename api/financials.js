@@ -72,6 +72,15 @@ export default async function handler(req, res) {
       }, { validateResult: false }),
     ]);
 
+    // Dec 2026: Yahoo stopped populating TotalRevenue (and EBITDA) in the
+    // timeseries API for every symbol; revenue now only arrives as
+    // OperatingRevenue. Backfill so the rest of this handler is unchanged.
+    for (const row of [...(finSeries || []), ...(qtrFinSeries || [])]) {
+      if (row.totalRevenue == null && row.operatingRevenue != null) {
+        row.totalRevenue = row.operatingRevenue;
+      }
+    }
+
     // Only keep years that have the core income statement data
     const validFinYears = (finSeries || []).filter(y => y.totalRevenue != null);
 
@@ -188,7 +197,10 @@ export default async function handler(req, res) {
       // falling back to diluted average shares only if period-end figure is missing.
       // Note: dilutedAverageShares is a weighted average used for EPS — not the right
       // figure for market cap, which needs shares outstanding at a specific date.
-      const shares = bs.commonStockSharesOutstanding ?? fin.dilutedAverageShares ?? null;
+      // Yahoo dropped commonStockSharesOutstanding in Dec 2026; ordinarySharesNumber
+      // is the same period-end count (issued less treasury).
+      const shares = bs.commonStockSharesOutstanding ?? bs.ordinarySharesNumber
+                  ?? fin.dilutedAverageShares ?? null;
 
       // Historical market cap = price at fiscal year-end × shares outstanding that date
       const histPrice = getPriceNear(endDate);
