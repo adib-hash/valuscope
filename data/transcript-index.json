@@ -1,5 +1,5 @@
 {
-"builtAt": "2026-12-11T15:11:25.735Z",
+"builtAt": "2026-12-12T09:40:51.200Z",
 "source": "defeatbeta/yahoo-finance-data · stock_earning_call_transcripts.parquet",
 "universe": "S&P 500",
 "keepDays": 730,
@@ -68,7 +68,6 @@
 ["ADBE",2025,3,"2025-09-11"],
 ["ADBE",2025,2,"2025-06-12"],
 ["ADBE",2025,1,"2025-03-12"],
-["ADBE",2024,4,"2024-12-11"],
 ["ADI",2026,4,"2026-11-24"],
 ["ADI",2026,3,"2026-08-19"],
 ["ADI",2026,2,"2026-05-20"],
